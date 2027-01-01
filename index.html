@@ -1,1152 +1,312 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prasad Posture | Quant Researcher & ML Engineer</title>
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-        :root {
-            --bg:           #0d1117;
-            --surface:      #161b22;
-            --surface2:     #21262d;
-            --border:       #30363d;
-            --text:         #e6edf3;
-            --muted:        #8b949e;
-            --accent:       #a78bfa;
-            --accent2:      #58a6ff;
-            --accent-glow:  rgba(167, 139, 250, 0.12);
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-        }
-
-        a { color: var(--accent2); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-
-        /* ── Nav ── */
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(13, 17, 23, 0.90);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            padding: 0 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 56px;
-        }
-
-        .nav-logo {
-            font-weight: 700;
-            font-size: 1.05rem;
-            color: var(--text);
-            letter-spacing: -0.02em;
-        }
-
-        .nav-logo span { color: var(--accent); }
-
-        .nav-links {
-            display: flex;
-            gap: 1.75rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--muted);
-            font-size: 0.875rem;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover { color: var(--text); text-decoration: none; }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            padding: 4px;
-        }
-
-        .hamburger span {
-            display: block;
-            width: 22px;
-            height: 2px;
-            background: var(--text);
-            border-radius: 2px;
-        }
-
-        .mobile-menu {
-            display: none;
-            position: fixed;
-            top: 56px;
-            left: 0;
-            right: 0;
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
-            padding: 0.75rem 2rem;
-            z-index: 99;
-        }
-
-        .mobile-menu.open { display: block; }
-
-        .mobile-menu a {
-            display: block;
-            color: var(--muted);
-            padding: 0.6rem 0;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.875rem;
-        }
-
-        .mobile-menu a:last-child { border-bottom: none; }
-
-        /* ── Layout ── */
-        .container {
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        section { padding: 5rem 0; }
-
-        .section-label {
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 0.4rem;
-        }
-
-        .section-title {
-            font-size: 1.9rem;
-            font-weight: 700;
-            color: var(--text);
-            letter-spacing: -0.02em;
-            margin-bottom: 0.75rem;
-        }
-
-        .section-desc {
-            color: var(--muted);
-            max-width: 580px;
-            margin-bottom: 2.5rem;
-        }
-
-        .divider { height: 1px; background: var(--border); }
-
-        /* ── Hero ── */
-        #hero {
-            min-height: calc(100vh - 56px);
-            display: flex;
-            align-items: center;
-            padding: 4rem 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        #hero::before {
-            content: '';
-            position: absolute;
-            top: -20%;
-            left: -15%;
-            width: 650px;
-            height: 650px;
-            background: radial-gradient(circle, rgba(167,139,250,0.07) 0%, transparent 65%);
-            pointer-events: none;
-        }
-
-        #hero::after {
-            content: '';
-            position: absolute;
-            bottom: -20%;
-            right: -10%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(88,166,255,0.05) 0%, transparent 65%);
-            pointer-events: none;
-        }
-
-        .hero-content { position: relative; z-index: 1; }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: var(--accent-glow);
-            border: 1px solid rgba(167,139,250,0.3);
-            border-radius: 100px;
-            padding: 0.3rem 0.9rem;
-            font-size: 0.8rem;
-            color: var(--accent);
-            margin-bottom: 1.5rem;
-        }
-
-        .hero-badge::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--accent);
-            animation: blink 2s infinite;
-            flex-shrink: 0;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50%       { opacity: 0.35; }
-        }
-
-        .hero-name {
-            font-size: clamp(2.6rem, 6vw, 4rem);
-            font-weight: 800;
-            line-height: 1.08;
-            letter-spacing: -0.03em;
-            color: var(--text);
-            margin-bottom: 1rem;
-        }
-
-        .hero-name span { color: var(--accent); }
-
-        .hero-tagline {
-            font-size: clamp(0.95rem, 2vw, 1.15rem);
-            color: var(--muted);
-            margin-bottom: 1.25rem;
-        }
-
-        .hero-tagline strong { color: var(--accent2); font-weight: 500; }
-
-        .hero-desc {
-            color: var(--muted);
-            max-width: 520px;
-            margin-bottom: 2rem;
-            line-height: 1.75;
-        }
-
-        .hero-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-bottom: 2.25rem;
-        }
-
-        .btn-primary {
-            background: var(--accent);
-            color: #0d1117;
-            padding: 0.6rem 1.35rem;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.875rem;
-            transition: opacity 0.2s, transform 0.15s;
-        }
-
-        .btn-primary:hover { opacity: 0.82; text-decoration: none; transform: translateY(-1px); }
-
-        .btn-secondary {
-            background: var(--surface2);
-            color: var(--text);
-            padding: 0.6rem 1.35rem;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.875rem;
-            border: 1px solid var(--border);
-            transition: border-color 0.2s, transform 0.15s;
-        }
-
-        .btn-secondary:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-1px); }
-
-        .hero-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-        }
-
-        .tag {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--muted);
-            padding: 0.25rem 0.7rem;
-            border-radius: 100px;
-            font-size: 0.775rem;
-        }
-
-        /* ── About ── */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 3fr 2fr;
-            gap: 2.5rem;
-            align-items: start;
-        }
-
-        .about-text p {
-            color: var(--muted);
-            margin-bottom: 1rem;
-            line-height: 1.8;
-        }
-
-        .about-highlights { display: flex; flex-direction: column; gap: 0.85rem; }
-
-        .highlight-item {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 0.9rem 1.1rem;
-            display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
-            transition: border-color 0.2s;
-        }
-
-        .highlight-item:hover { border-color: rgba(167,139,250,0.4); }
-
-        .highlight-icon { font-size: 1.2rem; flex-shrink: 0; line-height: 1.4; }
-
-        .highlight-item h4 { font-size: 0.875rem; font-weight: 600; color: var(--text); margin-bottom: 0.1rem; }
-
-        .highlight-item p { font-size: 0.8rem; color: var(--muted); }
-
-        /* ── Projects ── */
-        .projects-grid { display: grid; gap: 1.25rem; }
-
-        .project-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.75rem;
-            transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-        }
-
-        .project-card:hover {
-            border-color: rgba(167,139,250,0.5);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 32px rgba(167,139,250,0.07);
-        }
-
-        .project-card.flagship {
-            border-color: rgba(167,139,250,0.25);
-            background: linear-gradient(140deg, var(--surface) 60%, rgba(167,139,250,0.04) 100%);
-        }
-
-        .project-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 1rem;
-            margin-bottom: 0.85rem;
-        }
-
-        .project-badge {
-            background: var(--accent-glow);
-            border: 1px solid rgba(167,139,250,0.3);
-            color: var(--accent);
-            font-size: 0.68rem;
-            font-weight: 700;
-            padding: 0.2rem 0.65rem;
-            border-radius: 100px;
-            white-space: nowrap;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            flex-shrink: 0;
-        }
-
-        .project-title { font-size: 1.08rem; font-weight: 700; color: var(--text); margin-bottom: 0.2rem; }
-
-        .project-meta { font-size: 0.8rem; color: var(--muted); }
-
-        .project-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1rem; }
-
-        .project-points { list-style: none; margin-bottom: 1.15rem; }
-
-        .project-points li {
-            font-size: 0.875rem;
-            color: var(--muted);
-            padding: 0.22rem 0 0.22rem 1.1rem;
-            position: relative;
-        }
-
-        .project-points li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
-
-        .tech-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
-
-        .tech-tag {
-            background: var(--surface2);
-            border: 1px solid var(--border);
-            color: var(--accent2);
-            font-size: 0.74rem;
-            padding: 0.2rem 0.6rem;
-            border-radius: 6px;
-            font-family: 'Courier New', monospace;
-        }
-
-        .project-links { display: flex; gap: 0.65rem; flex-wrap: wrap; }
-
-        .link-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-            font-size: 0.8rem;
-            color: var(--muted);
-            border: 1px solid var(--border);
-            padding: 0.3rem 0.75rem;
-            border-radius: 6px;
-            transition: color 0.2s, border-color 0.2s;
-        }
-
-        .link-btn:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
-
-        /* ── Publications ── */
-        .pub-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-left: 3px solid var(--accent);
-            border-radius: 12px;
-            padding: 2rem;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .pub-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(167,139,250,0.07); }
-
-        .pub-journal {
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 0.5rem;
-        }
-
-        .pub-title {
-            font-size: 1.12rem;
-            font-weight: 700;
-            color: var(--text);
-            line-height: 1.45;
-            margin-bottom: 0.5rem;
-        }
-
-        .pub-authors {
-            font-size: 0.875rem;
-            color: var(--muted);
-            margin-bottom: 1rem;
-        }
-
-        .pub-authors strong { color: var(--accent2); font-weight: 600; }
-
-        .pub-abstract {
-            font-size: 0.875rem;
-            color: var(--muted);
-            line-height: 1.75;
-            margin-bottom: 1.1rem;
-            padding: 1rem 1.15rem;
-            background: var(--surface2);
-            border-radius: 8px;
-            border-left: 2px solid var(--border);
-        }
-
-        .pub-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.1rem; }
-
-        /* ── Skills ── */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-            gap: 1.1rem;
-        }
-
-        .skill-group {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.1rem 1.25rem;
-            transition: border-color 0.2s;
-        }
-
-        .skill-group:hover { border-color: rgba(167,139,250,0.4); }
-
-        .skill-group-title {
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 0.8rem;
-        }
-
-        .skill-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-
-        .skill-pill {
-            background: var(--surface2);
-            border: 1px solid var(--border);
-            color: var(--muted);
-            font-size: 0.775rem;
-            padding: 0.22rem 0.6rem;
-            border-radius: 6px;
-        }
-
-        /* ── Timeline ── */
-        .timeline { position: relative; padding-left: 1.6rem; }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 10px;
-            bottom: 10px;
-            width: 1px;
-            background: var(--border);
-        }
-
-        .timeline-item { position: relative; margin-bottom: 2.25rem; }
-
-        .timeline-item:last-child { margin-bottom: 0; }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -1.6rem;
-            top: 8px;
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: var(--accent);
-            border: 2px solid var(--bg);
-            transform: translateX(-4px);
-        }
-
-        .timeline-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-bottom: 0.2rem;
-        }
-
-        .timeline-title { font-size: 1rem; font-weight: 700; color: var(--text); }
-
-        .timeline-date {
-            font-size: 0.775rem;
-            color: var(--accent);
-            background: var(--accent-glow);
-            border: 1px solid rgba(167,139,250,0.2);
-            padding: 0.15rem 0.65rem;
-            border-radius: 100px;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .timeline-role { font-size: 0.875rem; color: var(--accent2); margin-bottom: 0.7rem; }
-
-        .timeline-points { list-style: none; }
-
-        .timeline-points li {
-            font-size: 0.875rem;
-            color: var(--muted);
-            padding: 0.2rem 0 0.2rem 1.1rem;
-            position: relative;
-        }
-
-        .timeline-points li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
-
-        /* ── Education ── */
-        .edu-grid { display: grid; gap: 0.85rem; }
-
-        .edu-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.1rem 1.4rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            flex-wrap: wrap;
-            transition: border-color 0.2s;
-        }
-
-        .edu-card:hover { border-color: rgba(167,139,250,0.4); }
-
-        .edu-degree { font-size: 0.95rem; font-weight: 700; color: var(--text); }
-
-        .edu-institute { font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; }
-
-        .edu-meta { text-align: right; flex-shrink: 0; }
-
-        .edu-score { font-size: 0.9rem; font-weight: 700; color: var(--accent); }
-
-        .edu-year { font-size: 0.775rem; color: var(--muted); margin-top: 0.1rem; }
-
-        /* ── Contact ── */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.85rem;
-        }
-
-        .contact-link {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1rem 1.25rem;
-            color: var(--text);
-            transition: border-color 0.2s, transform 0.15s;
-        }
-
-        .contact-link:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
-
-        .contact-icon { font-size: 1.15rem; flex-shrink: 0; width: 1.5rem; text-align: center; }
-
-        .contact-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.1rem; }
-
-        .contact-value { font-size: 0.875rem; font-weight: 600; color: var(--text); }
-
-        /* ── Footer ── */
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 2rem;
-            text-align: center;
-            font-size: 0.825rem;
-            color: var(--muted);
-        }
-
-        /* ── Responsive ── */
-        @media (max-width: 768px) {
-            .nav-links  { display: none; }
-            .hamburger  { display: flex; }
-            .about-grid { grid-template-columns: 1fr; }
-            .contact-grid { grid-template-columns: 1fr; }
-            section { padding: 3.5rem 0; }
-        }
-
-        @media (max-width: 480px) {
-            .container      { padding: 0 1.25rem; }
-            .skills-grid    { grid-template-columns: 1fr 1fr; }
-            .hero-name      { font-size: 2.3rem; }
-            .section-title  { font-size: 1.6rem; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prasad R. Posture, quantitative researcher</title>
+<meta name="description" content="Prasad R. Posture is a quantitative researcher in Indore working on market-data pipelines, LLM fine-tuning, and neural-network emulators for cosmology.">
+<meta property="og:title" content="Prasad R. Posture, quantitative researcher">
+<meta property="og:description" content="Market-data pipelines, LLM fine-tuning, and a neural network that maps the early universe in 0.03 seconds.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1f3d'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%2314b8a6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+<!--
+  EDITING GUIDE
+  - The CV links are commented out until the final CV is ready. Search for "CV LINK".
+  - Never publish proprietary strategy logic, code, client info or confidential performance figures.
+-->
 </head>
-
 <body>
 
-    <!-- ── Nav ── -->
-    <nav>
-        <div class="nav-logo">Prasad<span>.</span></div>
-        <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#publications">Publications</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#certifications">Certifications</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <div class="hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')">
-            <span></span><span></span><span></span>
-        </div>
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="logo">Prasad R. Posture</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <!-- CV LINK <a href="assets/cv.pdf" class="nav-cv" download>CV ↓</a> -->
     </nav>
+  </div>
+</header>
 
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="#about"        onclick="this.parentElement.classList.remove('open')">About</a>
-        <a href="#projects"     onclick="this.parentElement.classList.remove('open')">Projects</a>
-        <a href="#publications" onclick="this.parentElement.classList.remove('open')">Publications</a>
-        <a href="#skills"       onclick="this.parentElement.classList.remove('open')">Skills</a>
-        <a href="#experience"   onclick="this.parentElement.classList.remove('open')">Experience</a>
-        <a href="#education"       onclick="this.parentElement.classList.remove('open')">Education</a>
-        <a href="#certifications"  onclick="this.parentElement.classList.remove('open')">Certifications</a>
-        <a href="#contact"         onclick="this.parentElement.classList.remove('open')">Contact</a>
+<main id="top">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>I'm Prasad&nbsp;R.&nbsp;Posture, a quantitative researcher in&nbsp;Indore.</h1>
+        <p class="hero-lead">I build data pipelines and machine-learning models for stock-market data. Before that, at IIT Indore, I built a neural network that maps the early universe in 0.03 seconds. The simulation it stands in for takes minutes.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">See my projects</a>
+          <a href="https://doi.org/10.1088/1475-7516/2026/06/011" class="btn btn-secondary" target="_blank" rel="noopener">Read the paper ↗</a>
+        </div>
+        <div class="hero-social">
+          <a href="https://www.linkedin.com/in/prasad-posture/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/prasadposture" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:prasadposture121@gmail.com">Email</a>
+        </div>
+      </div>
+
+      <aside class="hero-cards" aria-label="Projects">
+        <a href="#p-cosmic" class="mini-card">
+          <span class="mono-label">01 / Research</span>
+          <strong>Cosmic Dawn Emulator</strong>
+          <span class="mini-tags">Vision transformer · UNet · PyTorch</span>
+        </a>
+        <a href="#p-mcmc" class="mini-card">
+          <span class="mono-label">02 / Research</span>
+          <strong>Bayesian Inference</strong>
+          <span class="mini-tags">Metropolis–Hastings MCMC · Python</span>
+        </a>
+        <a href="#p-market" class="mini-card">
+          <span class="mono-label">03 / Industry</span>
+          <strong>Market Data Pipeline</strong>
+          <span class="mini-tags">Cython · Tick data · XGBoost</span>
+        </a>
+        <a href="#p-llm" class="mini-card">
+          <span class="mono-label">04 / Industry</span>
+          <strong>LLM Fine-Tuning</strong>
+          <span class="mini-tags">Llama 3 · SFT · GRPO</span>
+        </a>
+      </aside>
     </div>
 
-    <!-- ── Hero ── -->
-    <section id="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-badge">Quant Researcher @ Stock Vertex Ventures &nbsp;·&nbsp; Published in JCAP</div>
-                <h1 class="hero-name">Prasad<br><span>Posture</span></h1>
-                <p class="hero-tagline">
-                    <strong>Quant Researcher · HFT &amp; AI in Finance</strong> &nbsp;·&nbsp; Ex-Researcher @ CSI Lab, IIT Indore
-                </p>
-                <p class="hero-desc">
-                    Quantitative Researcher at Stock Vertex Ventures specializing in data-driven strategy research,
-                    statistical modeling, and large-scale market data analysis. MSc Astronomy from IIT Indore
-                    with a paper published in JCAP, developed CosmoUiT, a Vision Transformer emulator for
-                    21-cm cosmological signals.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#projects"     class="btn-primary">View Projects</a>
-                    <a href="#publications" class="btn-secondary">Publications</a>
-                    <a href="#contact"      class="btn-secondary">Contact Me</a>
-                </div>
-                <div class="hero-tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">Quantitative Finance</span>
-                    <span class="tag">Statistical Modeling</span>
-                    <span class="tag">Machine Learning</span>
-                    <span class="tag">PyTorch</span>
-                    <span class="tag">Vision Transformers</span>
-                    <span class="tag">HFT</span>
-                    <span class="tag">JCAP · IOP Publishing</span>
-                </div>
-            </div>
+    <div class="container">
+      <dl class="facts">
+        <div><dt>Now</dt><dd>Quantitative Researcher, Stockk</dd></div>
+        <div><dt>Education</dt><dd>M.Sc. Astronomy, IIT Indore</dd></div>
+        <div><dt>Published</dt><dd>First author, <a href="https://doi.org/10.1088/1475-7516/2026/06/011" target="_blank" rel="noopener">JCAP 06 (2026) 011</a></dd></div>
+        <div><dt>Looking for</dt><dd>Data science, ML and analytics roles</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container about reveal">
+      <img src="assets/prasad-posture-web.jpg" width="640" height="640" alt="Portrait of Prasad R. Posture">
+      <div class="prose">
+        <h2>About</h2>
+        <p class="about-lead">I look for signal in noisy data. First it came from the early universe, now it comes from the stock market.</p>
+        <p>I grew up in Mumbai and planned to be a pure mathematician, until two years of data analytics during my degree got me hooked on real, messy data. Astronomy has plenty of it, so I went to IIT Indore for an M.Sc. There I led the paper on CosmoUiT, a deep learning model that produces a 3D map of the early universe in about 0.03 seconds, replacing simulations that are far slower to run. <a href="https://arxiv.org/abs/2510.01121" target="_blank" rel="noopener">arXiv ↗</a></p>
+        <p>Markets turned out to be a similar problem: faint patterns, a lot of noise, and many ways to fool yourself. Today I'm a quantitative researcher at Stockk, where I build backtesting engines, real-time data pipelines and live trading systems for Indian equities, and use machine learning to develop strategies.</p>
+        <p>I like problems where the data is difficult and the answer can be tested, and I want to take on more of them in data science and machine learning.</p>
+      </div>
+    </div>
+    <div class="container reveal">
+      <ol class="path">
+        <li><span class="mono-label">2019 – 2022</span><strong>Mathematics &amp; Data Analytics</strong><span>Jai Hind College, Mumbai</span></li>
+        <li><span class="mono-label">2023 – 2025</span><strong>M.Sc. Astronomy</strong><span>IIT Indore</span></li>
+        <li><span class="mono-label">2025 – now</span><strong>Quantitative Researcher</strong><span>Stockk, Indore</span></li>
+        <li class="next"><span class="mono-label">Next</span><strong>Data science or ML</strong><span>Looking for a role</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="reveal">Projects</h2>
+
+      <article class="card project reveal" id="p-cosmic">
+        <div class="project-main">
+          <p class="mono-label">01 / Research · IIT Indore</p>
+          <h3>Cosmic Dawn Emulator</h3>
+          <p class="project-summary">CosmoUiT, a neural network that predicts 3D maps of hydrogen in the early universe, so that each one no longer needs its own simulation.</p>
+          <dl class="spec">
+            <div><dt>Problem</dt><dd>Reading the 21-cm signal means comparing it with a huge number of simulations, and each takes minutes.</dd></div>
+            <div><dt>Data</dt><dd>About 7,000 reionization simulations, rotated and reflected into 346,000 training samples.</dd></div>
+            <div><dt>Method</dt><dd>A vision transformer sees the whole volume at once, then a UNet fills in the fine detail. Both are given the three reionization parameters.</dd></div>
+            <div><dt>Results</dt><dd>R² of 0.94 on validation data, and 0.03 seconds per 3D map. It loses some power on the smallest scales, where it softens bubble edges.</dd></div>
+            <div><dt>Stack</dt><dd>Python, PyTorch, NVIDIA A100</dd></div>
+          </dl>
+          <p class="project-links"><a href="https://doi.org/10.1088/1475-7516/2026/06/011" target="_blank" rel="noopener">JCAP paper ↗</a> <a href="https://arxiv.org/abs/2510.01121" target="_blank" rel="noopener">arXiv ↗</a></p>
         </div>
-    </section>
+        <figure class="fig">
+          <div class="compare" id="compare">
+            <img id="imgSim" src="assets/simulation-50.webp" width="800" height="800" alt="Slice of a simulated 21-cm map: bright neutral hydrogen with dark ionized bubbles">
+            <img id="imgEmu" class="over" src="assets/emulator-50.webp" width="800" height="800" alt="The same slice predicted by the neural network, nearly identical">
+            <span class="tag tag-l">My network</span>
+            <span class="tag tag-r">Simulation</span>
+            <span class="handle" aria-hidden="true"></span>
+            <input type="range" id="slider" min="0" max="100" value="50" aria-label="Slide between the neural network's map and the simulation">
+          </div>
+          <figcaption>Drag to compare. Bright areas are neutral hydrogen. Dark areas are bubbles the first stars have ionized.</figcaption>
+          <div class="stages" role="group" aria-label="Share of hydrogen still neutral">
+            Still neutral:
+            <button data-stage="70" aria-pressed="false">70%</button>
+            <button data-stage="50" aria-pressed="true">50%</button>
+            <button data-stage="30" aria-pressed="false">30%</button>
+          </div>
+        </figure>
+      </article>
 
-    <div class="divider"></div>
-
-    <!-- ── About ── -->
-    <section id="about">
-        <div class="container">
-            <p class="section-label">About Me</p>
-            <h2 class="section-title">Research meets Machine Learning</h2>
-            <div class="about-grid">
-                <div class="about-text">
-                    <p>
-                        I am a Quantitative Researcher in high-frequency trading, specializing in data-driven
-                        strategy research, statistical modeling, and large-scale market data analysis. My background
-                        bridges advanced mathematics, data science, and scientific computing.
-                    </p>
-                    <p>
-                        I hold a Bachelor's degree in Mathematics (Data Analytics) and a Master's degree in Astronomy
-                        from IIT Indore. During my Master's research, I developed CosmoUiT, a Vision Transformer-based
-                        emulator designed to predict 3D HI 21-cm brightness temperature fields during the Epoch of
-                        Reionization, published in the peer-reviewed Journal of Cosmology and Astroparticle Physics (JCAP).
-                    </p>
-                    <p>
-                        I enjoy applying mathematical and machine learning techniques to complex, real-world problems,
-                        whether alpha generation in quantitative finance or field-level predictions in scientific research.
-                    </p>
-                </div>
-                <div class="about-highlights">
-                    <div class="highlight-item">
-                        <div class="highlight-icon">💼</div>
-                        <div>
-                            <h4>Quant Researcher</h4>
-                            <p>Stock Vertex Ventures &nbsp;·&nbsp; HFT</p>
-                        </div>
-                    </div>
-                    <div class="highlight-item">
-                        <div class="highlight-icon">📄</div>
-                        <div>
-                            <h4>Published in JCAP</h4>
-                            <p>IOP Publishing &nbsp;·&nbsp; June 2026</p>
-                        </div>
-                    </div>
-                    <div class="highlight-item">
-                        <div class="highlight-icon">🎓</div>
-                        <div>
-                            <h4>MSc Astronomy</h4>
-                            <p>IIT Indore &nbsp;·&nbsp; CGPA 9.32</p>
-                        </div>
-                    </div>
-                    <div class="highlight-item">
-                        <div class="highlight-icon">🤖</div>
-                        <div>
-                            <h4>Deep Learning</h4>
-                            <p>Vision Transformers &nbsp;·&nbsp; PyTorch</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <article class="card project reveal" id="p-mcmc">
+        <div class="project-main">
+          <p class="mono-label">02 / Research · IIT Indore</p>
+          <h3>Bayesian Inference with MH-MCMC</h3>
+          <p class="project-summary">Given a 21-cm signal, which universe produced it? A Metropolis–Hastings sampler I wrote, using the emulator in place of the simulation.</p>
+          <dl class="spec">
+            <div><dt>Problem</dt><dd>Recover three parameters: how efficiently the first sources made ionizing photons, how far those photons travelled, and the smallest halo that could host a source.</dd></div>
+            <div><dt>Data</dt><dd>Mock 21-cm power spectra, with the noise expected from 1,000 hours on SKA-Low.</dd></div>
+            <div><dt>Method</dt><dd>About 50,000 likelihood evaluations. The error model combines sample variance and instrument noise.</dd></div>
+            <div><dt>Results</dt><dd>A full fit in about 1 hour, against a few hundred with the simulation. All three parameters are well constrained, except the photon path length when 70% of the hydrogen is still neutral.</dd></div>
+            <div><dt>Stack</dt><dd>Python, PyTorch</dd></div>
+          </dl>
+          <p class="project-links"><a href="https://arxiv.org/abs/2510.01121" target="_blank" rel="noopener">Section 5.4 of the paper ↗</a></p>
         </div>
-    </section>
+        <figure class="fig">
+          <img src="assets/posterior.webp" width="1000" height="1033" loading="lazy" alt="Corner plot of the recovered posteriors for the three reionization parameters, with dotted lines marking the true values">
+          <figcaption>Recovered parameters when half the hydrogen is still neutral. Dotted lines mark the true values.</figcaption>
+        </figure>
+      </article>
 
-    <div class="divider"></div>
-
-    <!-- ── Projects ── -->
-    <section id="projects">
-        <div class="container">
-            <p class="section-label">Projects</p>
-            <h2 class="section-title">Featured Work</h2>
-            <p class="section-desc">Research software and ML projects spanning cosmology, scientific computing, and data science.</p>
-
-            <div class="projects-grid">
-
-                <div class="project-card flagship">
-                    <div class="project-header">
-                        <div>
-                            <div class="project-title">CosmoUiT</div>
-                            <div class="project-meta">IIT Indore &nbsp;·&nbsp; Jun 2024 – Jun 2026</div>
-                        </div>
-                        <span class="project-badge">Published</span>
-                    </div>
-                    <p class="project-desc">
-                        A Vision Transformer–UNet hybrid architecture for fast, accurate emulation of 3D 21-cm signal
-                        cubes from the epoch of reionization, eliminating the need for expensive N-body simulations
-                        during inference.
-                    </p>
-                    <ul class="project-points">
-                        <li>Developed a UNet-integrated ViT conditioned on reionization parameters to predict full 3D signal cubes.</li>
-                        <li>Combined transformer self-attention for long-range structure with conv layers for small-scale variations.</li>
-                        <li>Validated via bubble size distributions, power spectra, and morphological feature analysis at multiple scales.</li>
-                        <li>Generated training data from N-body simulations across diverse reionization scenarios.</li>
-                    </ul>
-                    <div class="tech-tags">
-                        <span class="tech-tag">PyTorch</span>
-                        <span class="tech-tag">Vision Transformers</span>
-                        <span class="tech-tag">UNet</span>
-                        <span class="tech-tag">N-body Simulations</span>
-                        <span class="tech-tag">NumPy</span>
-                        <span class="tech-tag">Matplotlib</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/prasadposture/CosmoViT" class="link-btn" target="_blank">GitHub</a>
-                        <a href="https://iopscience.iop.org/article/10.1088/1475-7516/2026/06/011" class="link-btn" target="_blank">↗ Read Paper</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <div>
-                            <div class="project-title">Water Potability Predictor</div>
-                            <div class="project-meta">Jai Hind College &nbsp;·&nbsp; Aug – Nov 2021</div>
-                        </div>
-                    </div>
-                    <p class="project-desc">
-                        End-to-end ML pipeline to classify drinking water safety, with an interactive Streamlit
-                        web application deployed for public use.
-                    </p>
-                    <ul class="project-points">
-                        <li>Exploratory data analysis with pandas, numpy, matplotlib, and seaborn.</li>
-                        <li>Data preprocessing and predictive modeling using scikit-learn.</li>
-                        <li>Built and deployed an interactive user-facing web app with Streamlit and joblib.</li>
-                    </ul>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Scikit-Learn</span>
-                        <span class="tech-tag">Pandas</span>
-                        <span class="tech-tag">Streamlit</span>
-                        <span class="tech-tag">Seaborn</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/prasadposture/Water-Potability-Project" class="link-btn" target="_blank">GitHub</a>
-                    </div>
-                </div>
-
-            </div>
+      <article class="card project reveal" id="p-market">
+        <div class="project-main">
+          <p class="mono-label">03 / Industry · Stockk</p>
+          <h3>Market Data Pipeline</h3>
+          <p class="project-summary">The system that takes every tick from the National Stock Exchange and turns it into features, rankings and live orders.</p>
+          <dl class="spec">
+            <div><dt>Problem</dt><dd>The feed runs at more than 10,000 events a second, with over a million in the burst when the market opens.</dd></div>
+            <div><dt>Data</dt><dd>Over 100 GB of raw tick-by-tick NSE data a day.</dd></div>
+            <div><dt>Method</dt><dd>Cython for the busiest feeds, and features updated incrementally instead of recomputed. An XGBoost classifier separates moves likely to continue from ones that have run too far.</dd></div>
+            <div><dt>Results</dt><dd>Feature updates went from O(n) to O(1), and the signals feed automated live trading.</dd></div>
+            <div><dt>Stack</dt><dd>Python, Cython, XGBoost</dd></div>
+          </dl>
         </div>
-    </section>
+        <figure class="fig">
+          <ol class="flow">
+            <li><strong>Exchange feed</strong><span>Raw NSE ticks from the co-location server</span></li>
+            <li><strong>Ingest and archive</strong><span>Cython, 100+ GB a day</span></li>
+            <li><strong>Features</strong><span>Updated in constant time per tick</span></li>
+            <li><strong>Ranking and classifier</strong><span>Statistical thresholds, then XGBoost</span></li>
+            <li><strong>Live orders</strong><span>Placed automatically</span></li>
+          </ol>
+        </figure>
+      </article>
 
-    <div class="divider"></div>
-
-    <!-- ── Publications ── -->
-    <section id="publications">
-        <div class="container">
-            <p class="section-label">Publications</p>
-            <h2 class="section-title">Research Output</h2>
-
-            <div class="pub-card">
-                <div class="pub-journal">Journal of Cosmology and Astroparticle Physics &nbsp;·&nbsp; IOP Publishing &nbsp;·&nbsp; 2026</div>
-                <div class="pub-title">
-                    CosmoUiT: a vision transformer-UNet hybrid for fast and accurate emulation of 21-cm maps from the epoch of reionization
-                </div>
-                <div class="pub-authors">
-                    <strong>Prasad Rajesh Posture</strong>, Yashrajsinh Mahida, Suman Majumdar, Leon Noble
-                </div>
-                <div class="pub-abstract">
-                    The observation of redshifted 21-cm signals from the intergalactic medium will probe the epoch of
-                    reionization with exceptional precision. Creating multiple simulations to predict this signal is
-                    computationally expensive. CosmoUiT introduces a UNet-integrated vision transformer-based architecture
-                    designed to emulate 3D cubes of 21-cm signals from dark matter density fields and reionization parameters.
-                    The model employs transformer self-attention for long-range dependencies alongside convolutional layers for
-                    small-scale variations, with training conditioned on reionization parameters enabling accurate predictions
-                    across different parameter sets. Validated through statistical comparisons (bubble size distributions,
-                    power spectra) and morphological feature analysis, demonstrating high-accuracy emulation at both large and
-                    small scales.
-                </div>
-                <div class="pub-meta">
-                    DOI: 10.1088/1475-7516/2026/06/011 &nbsp;·&nbsp; Published: 3 June 2026 &nbsp;·&nbsp; Vol. 2026, Issue 06
-                </div>
-                <div class="project-links">
-                    <a href="https://iopscience.iop.org/article/10.1088/1475-7516/2026/06/011" class="link-btn" target="_blank">↗ Read Paper</a>
-                    <a href="https://doi.org/10.1088/1475-7516/2026/06/011" class="link-btn" target="_blank">DOI</a>
-                </div>
-            </div>
+      <article class="card project reveal" id="p-llm">
+        <div class="project-main">
+          <p class="mono-label">04 / Industry · Stockk</p>
+          <h3>LLM Fine-Tuning with SFT and GRPO</h3>
+          <p class="project-summary">A Llama 3 model trained to read what is known about a stock and return a structured view on its direction.</p>
+          <dl class="spec">
+            <div><dt>Problem</dt><dd>A general model's answers vary in format and can state things its sources don't. A research pipeline needs neither.</dd></div>
+            <div><dt>Data</dt><dd>News, company fundamentals, technical indicators and market sentiment.</dd></div>
+            <div><dt>Method</dt><dd>Supervised fine-tuning, then reinforcement fine-tuning with GRPO. I designed the three-part reward: correct format, facts grounded in the input, and the right direction.</dd></div>
+            <div><dt>Results</dt><dd>Covers more than 5,000 stocks a day on an RTX 5090, handling 30 requests at once at about 60 seconds each.</dd></div>
+            <div><dt>Stack</dt><dd>Llama 3, SFT, GRPO</dd></div>
+          </dl>
         </div>
-    </section>
+        <figure class="fig">
+          <ol class="flow">
+            <li><strong>Base model</strong><span>Llama 3</span></li>
+            <li><strong>Supervised fine-tuning</strong><span>Learns the task and the output format</span></li>
+            <li><strong>GRPO</strong><span>Rewarded for format, grounding (scored by a second LLM) and direction</span></li>
+            <li><strong>Serving</strong><span>RTX 5090, 30 requests at once</span></li>
+            <li><strong>Research pipeline</strong><span>Structured signals for longer-term decisions</span></li>
+          </ol>
+        </figure>
+      </article>
+    </div>
+  </section>
 
-    <div class="divider"></div>
+  <section id="experience" class="section">
+    <div class="container">
+      <h2 class="reveal">Experience</h2>
 
-    <!-- ── Skills ── -->
-    <section id="skills">
-        <div class="container">
-            <p class="section-label">Skills</p>
-            <h2 class="section-title">Technical Stack</h2>
+      <article class="card exp reveal">
+        <header class="exp-head">
+          <div>
+            <h3>Quantitative Researcher</h3>
+            <p class="muted">Stockk · Indore</p>
+          </div>
+          <p class="mono-label exp-date">Jun 2025 – Present</p>
+        </header>
+        <p class="exp-text">I work on the data and machine-learning systems behind an equity trading pipeline, from raw exchange data to live orders. The <a href="#p-market">market data pipeline</a> and <a href="#p-llm">LLM fine-tuning</a> projects above are from this job.</p>
+        <p class="tags"><span>Python</span><span>Cython</span><span>XGBoost</span><span>Llama 3</span><span>Snowflake</span><span>PostgreSQL</span></p>
+      </article>
 
-            <div class="skills-grid">
-                <div class="skill-group">
-                    <div class="skill-group-title">Programming</div>
-                    <div class="skill-list">
-                        <span class="skill-pill">Python</span>
-                        <span class="skill-pill">SQL</span>
-                        <span class="skill-pill">Bash</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <div class="skill-group-title">Quantitative Finance</div>
-                    <div class="skill-list">
-                        <span class="skill-pill">Statistical Modeling</span>
-                        <span class="skill-pill">Strategy Research</span>
-                        <span class="skill-pill">Market Data Analysis</span>
-                        <span class="skill-pill">Alpha Generation</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <div class="skill-group-title">Machine Learning</div>
-                    <div class="skill-list">
-                        <span class="skill-pill">PyTorch</span>
-                        <span class="skill-pill">Scikit-Learn</span>
-                        <span class="skill-pill">Vision Transformers</span>
-                        <span class="skill-pill">LLMs</span>
-                        <span class="skill-pill">CNNs</span>
-                        <span class="skill-pill">UNet</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <div class="skill-group-title">Data Science</div>
-                    <div class="skill-list">
-                        <span class="skill-pill">Pandas</span>
-                        <span class="skill-pill">NumPy</span>
-                        <span class="skill-pill">Statistics</span>
-                        <span class="skill-pill">EDA</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <div class="skill-group-title">Scientific Computing</div>
-                    <div class="skill-list">
-                        <span class="skill-pill">SciPy</span>
-                        <span class="skill-pill">MCMC</span>
-                        <span class="skill-pill">Bayesian Inference</span>
-                        <span class="skill-pill">HMC</span>
-                        <span class="skill-pill">N-body Simulations</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <div class="skill-group-title">Visualization</div>
-                    <div class="skill-list">
-                        <span class="skill-pill">Matplotlib</span>
-                        <span class="skill-pill">Seaborn</span>
-                        <span class="skill-pill">Power BI</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <div class="skill-group-title">Tools &amp; Platforms</div>
-                    <div class="skill-list">
-                        <span class="skill-pill">Git</span>
-                        <span class="skill-pill">Streamlit</span>
-                        <span class="skill-pill">Kaggle</span>
-                        <span class="skill-pill">Jupyter</span>
-                        <span class="skill-pill">Excel</span>
-                    </div>
-                </div>
-            </div>
+      <div class="edu exp-pair reveal">
+        <article class="card">
+          <p class="mono-label">Jun 2024 – May 2025</p>
+          <h3>Graduate Researcher</h3>
+          <p class="muted">Cosmology with Statistical Inference Lab, IIT Indore</p>
+          <p class="edu-course">Developed CosmoUiT as my master's thesis, advised by Dr. Suman Majumdar. Presented papers at the group's weekly discussions.</p>
+        </article>
+        <article class="card">
+          <p class="mono-label">Dec 2024</p>
+          <h3>Data Science Tutor</h3>
+          <p class="muted">MSDSM programme, IIT Indore</p>
+          <p class="edu-course">Lectured on vision transformers to students and working professionals, and ran a tutorial on Hamiltonian Monte Carlo, including a version coded from scratch.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="container">
+      <h2 class="reveal">Skills</h2>
+      <div class="skills reveal">
+        <div class="card skill"><h3>Programming</h3><p>Python · SQL · R · Cython · Bash</p></div>
+        <div class="card skill"><h3>Machine learning</h3><p>PyTorch · TensorFlow · scikit-learn · XGBoost · SFT · GRPO</p></div>
+        <div class="card skill"><h3>Statistics</h3><p>Bayesian inference · MCMC · Hamiltonian Monte Carlo · time series</p></div>
+        <div class="card skill"><h3>Data engineering</h3><p>Snowflake · PostgreSQL · Pandas · NumPy · ETL pipelines</p></div>
+        <div class="card skill"><h3>Scientific computing</h3><p>SciPy · Astropy · Matplotlib · Plotly</p></div>
+        <div class="card skill"><h3>Tools</h3><p>Git · Docker · Linux</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="section">
+    <div class="container">
+      <h2 class="reveal">Education</h2>
+      <div class="edu reveal">
+        <article class="card">
+          <p class="mono-label">Jul 2023 – May 2025</p>
+          <h3>M.Sc. Astronomy</h3>
+          <p class="muted">Indian Institute of Technology Indore · CGPA 9.49/10</p>
+          <p class="edu-course">All India Rank 216 in IIT JAM Physics, 2023</p>
+        </article>
+        <article class="card">
+          <p class="mono-label">Jul 2019 – May 2022</p>
+          <h3>B.Sc. Mathematics with Data Analytics</h3>
+          <p class="muted">Jai Hind College, Mumbai · CGPA 9.75/10</p>
+          <p class="edu-course">Highest rank of 708 among Kaggle Notebooks Experts, 2023</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container contact-inner reveal">
+      <div>
+        <h2>Contact</h2>
+        <p>I'm looking for data science, machine learning and analytics roles. Email is the best way to reach me.</p>
+      </div>
+      <div class="contact-links">
+        <div>
+          <a href="https://www.linkedin.com/in/prasad-posture/" class="btn btn-light" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/prasadposture" class="btn btn-light" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="mailto:prasadposture121@gmail.com" class="btn btn-light">Mail ↗</a>
+          <!-- CV LINK <a href="assets/cv.pdf" class="btn btn-light" download>CV ↓</a> -->
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
+</main>
 
-    <div class="divider"></div>
+<footer class="footer">
+  <div class="container">© <span id="year">2027</span> Prasad R. Posture · Indore, India</div>
+</footer>
 
-    <!-- ── Experience ── -->
-    <section id="experience">
-        <div class="container">
-            <p class="section-label">Experience</p>
-            <h2 class="section-title">Research &amp; Development</h2>
-
-            <div class="timeline">
-
-                <div class="timeline-item">
-                    <div class="timeline-header">
-                        <div class="timeline-title">Stock Vertex Ventures · Indore</div>
-                        <div class="timeline-date">Jun 2025 – Present</div>
-                    </div>
-                    <div class="timeline-role">Quant Researcher</div>
-                    <ul class="timeline-points">
-                        <li>Conducting data-driven strategy research and statistical modeling in high-frequency trading.</li>
-                        <li>Working on large-scale market data analysis and alpha generation pipelines.</li>
-                        <li>Applying mathematical and machine learning techniques to quantitative finance problems.</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-header">
-                        <div class="timeline-title">Cosmology with Statistical Inference · IIT Indore</div>
-                        <div class="timeline-date">Jun 2024 – May 2025</div>
-                    </div>
-                    <div class="timeline-role">Graduate Researcher</div>
-                    <ul class="timeline-points">
-                        <li>Developed CosmoUiT, a Vision Transformer–UNet emulator for 21-cm signals from the Epoch of Reionization, published in JCAP.</li>
-                        <li>Performed field-level inference using the trained emulator.</li>
-                        <li>Ran N-body simulations to generate training data across diverse reionization parameter sets.</li>
-                        <li>Participated in weekly discussions on the latest developments in cosmology, statistics, and machine learning.</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-header">
-                        <div class="timeline-title">MSDSM Program · IIT Indore</div>
-                        <div class="timeline-date">Dec 2024</div>
-                    </div>
-                    <div class="timeline-role">Tutor · Advanced Bayesian Inference Course</div>
-                    <ul class="timeline-points">
-                        <li>The MSDSM program is jointly offered by IIT and IIM Indore for students and working professionals.</li>
-                        <li>Delivered a lecture on Vision Transformers, covering deep learning fundamentals and applications in cosmology.</li>
-                        <li>Conducted a tutorial on Hamiltonian Monte Carlo, coded HMC from scratch using TensorFlow Probability and PyHMC.</li>
-                        <li>Ran doubt-solving sessions to consolidate understanding of probabilistic methods.</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-header">
-                        <div class="timeline-title">Kaggle</div>
-                        <div class="timeline-date">Oct 2022 – Present</div>
-                    </div>
-                    <div class="timeline-role">Notebook Expert</div>
-                    <ul class="timeline-points">
-                        <li>Creating beginner-friendly notebooks on predictive modeling and data analytics.</li>
-                        <li>Performing exploratory data analysis to generate insights from datasets.</li>
-                        <li>Discussing methods to improve model accuracy and helping learners with data science concepts.</li>
-                    </ul>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <div class="divider"></div>
-
-    <!-- ── Education ── -->
-    <section id="education">
-        <div class="container">
-            <p class="section-label">Education</p>
-            <h2 class="section-title">Academic Background</h2>
-
-            <div class="edu-grid">
-                <div class="edu-card">
-                    <div>
-                        <div class="edu-degree">M.Sc. Astronomy</div>
-                        <div class="edu-institute">Indian Institute of Technology Indore</div>
-                    </div>
-                    <div class="edu-meta">
-                        <div class="edu-score">9.32 CGPA</div>
-                        <div class="edu-year">Jul 2023 – May 2025</div>
-                    </div>
-                </div>
-                <div class="edu-card">
-                    <div>
-                        <div class="edu-degree">B.Sc. Mathematics with Data Analytics</div>
-                        <div class="edu-institute">Jai Hind College, Mumbai</div>
-                    </div>
-                    <div class="edu-meta">
-                        <div class="edu-score">9.75 CGPA</div>
-                        <div class="edu-year">Jun 2019 – Apr 2022</div>
-                    </div>
-                </div>
-                <div class="edu-card">
-                    <div>
-                        <div class="edu-degree">HSC, Science (PCMB)</div>
-                        <div class="edu-institute">Jai Hind College, Mumbai</div>
-                    </div>
-                    <div class="edu-meta">
-                        <div class="edu-score">75.23%</div>
-                        <div class="edu-year">Jul 2017 – May 2019</div>
-                    </div>
-                </div>
-                <div class="edu-card">
-                    <div>
-                        <div class="edu-degree">Secondary (X)</div>
-                        <div class="edu-institute">Panderi Peve Highschool</div>
-                    </div>
-                    <div class="edu-meta">
-                        <div class="edu-score"></div>
-                        <div class="edu-year">Jun 2017</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div class="divider"></div>
-
-    <!-- ── Certifications ── -->
-    <section id="certifications">
-        <div class="container">
-            <p class="section-label">Certifications</p>
-            <h2 class="section-title">Courses &amp; Certificates</h2>
-
-            <div class="skills-grid">
-                <div class="skill-group">
-                    <div class="skill-group-title">Data Science</div>
-                    <div class="skill-list" style="flex-direction:column; gap:0.5rem;">
-                        <span class="skill-pill" style="border-radius:6px;">Data Analysis with Python: Zero to Pandas</span>
-                        <span class="skill-pill" style="border-radius:6px;">Machine Learning with Python: Zero to GBMs</span>
-                        <span class="skill-pill" style="border-radius:6px;">Data Analysis using Excel</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <div class="skill-group-title">Other</div>
-                    <div class="skill-list" style="flex-direction:column; gap:0.5rem;">
-                        <span class="skill-pill" style="border-radius:6px;">Introduction to SQL</span>
-                        <span class="skill-pill" style="border-radius:6px;">Introductory Astronomy</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div class="divider"></div>
-
-    <!-- ── Contact ── -->
-    <section id="contact">
-        <div class="container">
-            <p class="section-label">Contact</p>
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="section-desc">Open to Data Scientist, ML Engineer, and research positions. Feel free to reach out.</p>
-
-            <div class="contact-grid">
-                <a href="mailto:prasadposture121@gmail.com" class="contact-link">
-                    <div class="contact-icon">✉</div>
-                    <div>
-                        <div class="contact-label">Email</div>
-                        <div class="contact-value">prasadposture121@gmail.com</div>
-                    </div>
-                </a>
-                <a href="https://www.linkedin.com/in/prasadposture" class="contact-link" target="_blank">
-                    <div class="contact-icon">in</div>
-                    <div>
-                        <div class="contact-label">LinkedIn</div>
-                        <div class="contact-value">prasadposture</div>
-                    </div>
-                </a>
-                <a href="https://github.com/prasadposture" class="contact-link" target="_blank">
-                    <div class="contact-icon">⌥</div>
-                    <div>
-                        <div class="contact-label">GitHub</div>
-                        <div class="contact-value">prasadposture</div>
-                    </div>
-                </a>
-                <a href="https://www.kaggle.com/prasadposture121" class="contact-link" target="_blank">
-                    <div class="contact-icon">K</div>
-                    <div>
-                        <div class="contact-label">Kaggle</div>
-                        <div class="contact-value">prasadposture121</div>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p>© 2026 Prasad Rajesh Posture</p>
-    </footer>
-
+<script src="script.js"></script>
 </body>
 </html>
